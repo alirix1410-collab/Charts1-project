@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviation Charts Community</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✈️ Aviation Charts Community</h1>
+            <p>Plateforme communautaire de partage de cartes d'aviation</p>
+        </header>
+
+        <nav>
+            <div style="display:flex; gap:12px; align-items:center;">
+                <button class="nav-btn active" data-page="home">Accueil</button>
+                <button class="nav-btn" data-page="charts">Cartes</button>
+                <button class="nav-btn" data-page="add">Ajouter une Carte</button>
+                <button class="nav-btn" data-page="about">À Propos</button>
+            </div>
+            <div id="userPanel" style="margin-left:auto; display:flex; gap:10px; align-items:center;">
+                <button id="loginBtn" class="nav-btn">Se connecter</button>
+                <button id="registerBtn" class="nav-btn">S'inscrire</button>
+                <span id="currentUser" style="color:white; display:none;"></span>
+                <button id="logoutBtn" class="nav-btn" style="display:none; background:#e67e22;">Déconnexion</button>
+            </div>
+        </nav>
+
+        <div class="content">
+            <!-- Page Accueil -->
+            <div id="home" class="page active">
+                <h2>Bienvenue sur Aviation Charts Community</h2>
+                <p>Explorez notre collection de cartes d'aviation. Vous pouvez consulter les cartes existantes et en ajouter de nouvelles!</p>
+                <button class="nav-btn" data-page="charts" style="margin-top: 20px;">Voir toutes les cartes →</button>
+            </div>
+
+            <!-- Page Cartes -->
+            <div id="charts" class="page">
+                <h2>Cartes d'Aviation</h2>
+                <div style="margin-bottom:20px; display:flex; gap:15px; flex-wrap:wrap;">
+                    <select id="filterAirport" style="padding:8px; border-radius:5px; border:1px solid #ddd;">
+                        <option value="">📍 Tous les aéroports</option>
+                    </select>
+                    <select id="filterCategory" style="padding:8px; border-radius:5px; border:1px solid #ddd;">
+                        <option value="">📋 Tous les types</option>
+                        <option value="SID">SID - Départ Standard</option>
+                        <option value="STAR">STAR - Arrivée Standard</option>
+                        <option value="Approche">Approche (APP)</option>
+                        <option value="ILS">ILS - Atterrissage Automatique</option>
+                        <option value="GND">GND - Au Sol</option>
+                        <option value="TWR">TWR - Tour de Contrôle</option>
+                        <option value="ACC">ACC - Contrôle d'Espace Aérien</option>
+                        <option value="NDB">NDB - Radiophare</option>
+                        <option value="VOR">VOR - Radio Navigation</option>
+                        <option value="DME">DME - Mesure Distance</option>
+                        <option value="Chart">Chart - Carte Générale</option>
+                        <option value="Meteo">Meteo - Météorologie</option>
+                        <option value="NOTAM">NOTAM - Avis aux Aviateurs</option>
+                        <option value="Terrain">Terrain - Relief</option>
+                        <option value="Procedure">Procedure - Procédure</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                    <button id="resetFilters" style="padding:8px 15px; background:#95a5a6; color:white; border:none; border-radius:5px; cursor:pointer;">Réinitialiser</button>
+                </div>
+                <div class="charts-grid" id="chartsList"></div>
+            </div>
+
+            <!-- Page Ajouter -->
+            <div id="add" class="page">
+                <h2>Ajouter une Nouvelle Carte</h2>
+                <div class="form-section">
+                    <input type="text" id="chartName" placeholder="Nom de la carte">
+                    <label for="chartAirport">Aéroport:</label>
+                    <select id="chartAirport" style="width:100%; padding:10px; margin:10px 0; border:1px solid #ddd; border-radius:5px;">
+                        <option value="">-- Sélectionnez un aéroport --</option>
+                    </select>
+                    <textarea id="chartDescription" placeholder="Description de la carte" rows="4"></textarea>
+                    <label for="chartCategory">Type de carte:</label>
+                    <select id="chartCategory" style="width:100%; padding:10px; margin:10px 0; border:1px solid #ddd; border-radius:5px;">
+                        <option value="">-- Sélectionnez un type --</option>
+                        <option value="SID">SID - Départ Standard</option>
+                        <option value="STAR">STAR - Arrivée Standard</option>
+                        <option value="Approche">Approche (APP)</option>
+                        <option value="ILS">ILS - Atterrissage Automatique</option>
+                        <option value="GND">GND - Au Sol</option>
+                        <option value="TWR">TWR - Tour de Contrôle</option>
+                        <option value="ACC">ACC - Contrôle d'Espace Aérien</option>
+                        <option value="NDB">NDB - Radiophare</option>
+                        <option value="VOR">VOR - Radio Navigation</option>
+                        <option value="DME">DME - Mesure Distance</option>
+                        <option value="Chart">Chart - Carte Générale</option>
+                        <option value="Meteo">Meteo - Météorologie</option>
+                        <option value="NOTAM">NOTAM - Avis aux Aviateurs</option>
+                        <option value="Terrain">Terrain - Relief</option>
+                        <option value="Procedure">Procedure - Procédure</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                    <label for="chartFile">Fichier de la carte (JPG, PNG, PDF):</label>
+                    <input type="file" id="chartFile" accept="image/jpeg,image/png,application/pdf">
+                    <button id="addChartBtn">Ajouter la Carte</button>
+                    <p style="font-size:0.9em; color:#555; margin-top:8px;">Vous devez être connecté pour associer une carte à un compte.</p>
+                </div>
+            </div>
+
+            <!-- Page À Propos -->
+            <div id="about" class="page">
+                <h2>À Propos</h2>
+                <p>Aviation Charts Community est une plateforme open-source dédiée au partage de cartes d'aviation.</p>
+                <p>Tous les utilisateurs peuvent contribuer en ajoutant leurs propres cartes.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Aviation Charts Community - Créé par les amateurs d'aviation</p>
+        </footer>
+    </div>
+
+    <!-- Modal pour voir détails -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="../js/app.js" defer></script>
+</body>
+</html>
